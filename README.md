@@ -2,7 +2,7 @@
 
 MotionScript is a free, open-source experiment for describing and previewing motion graphics with a readable scene language.
 
-## Current version: 0.4
+## Current version: 0.5
 
 The browser studio currently includes:
 - A small `.motion` scene parser and editable code area
@@ -10,6 +10,8 @@ The browser studio currently includes:
 - Position, rotation, scale, radius and opacity keyframes
 - Stroke styling, text sizing and layer ordering
 - Timeline scrubbing and play/pause controls
+- PNG export of the currently displayed frame
+- Basic validation for render duration, FPS and resolution
 - Parser tests using Node.js built-in test runner
 
 ## Run locally
@@ -28,7 +30,7 @@ See [examples/orbit.motion](examples/orbit.motion) and [syntax documentation](do
 
 ## Roadmap
 
-Next milestones: gradient fills and paths, stronger timeline controls, scene validation and export pipeline, then a renderer-independent 3D scene model.
+Next milestones: SVG import/export, stronger timeline controls, video export pipeline, then a renderer-independent 3D scene model.
 
 ## License
 
