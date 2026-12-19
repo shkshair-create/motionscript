@@ -24,3 +24,19 @@ test("sorts objects by layer",()=>{
 });
 test("rejects text shape without text",()=>assert.throws(()=>parse(`scene "Bad" { object "Label" { shape text } }`),/Text objects need/));
 test("rejects unsupported properties",()=>assert.throws(()=>parse(`scene "Bad" { object "X" { wobble 4 } }`),/Unknown object property/));
+
+test("parses linear gradient stops",()=>{
+ const s=parse('scene "Gradient" { object "Orb" { gradient { angle 35 stop 0 "#22d3ee" stop 1 "#7c3aed" } } }');
+ assert.equal(s.objects[0].gradient.angle,35);
+ assert.equal(s.objects[0].gradient.stops.length,2);
+ assert.equal(s.objects[0].gradient.stops[1].color,"#7c3aed");
+});
+test("parses editable vector path commands",()=>{
+ const s=parse('scene "Path" { object "Wave" { shape path path { moveTo -20, 12 curveTo -10, -22, 10, 22, 20, -12 close } } }');
+ assert.equal(s.objects[0].path.length,3);
+ assert.equal(s.objects[0].path[1].cmd,"curveTo");
+ assert.equal(s.objects[0].path[1].points.length,6);
+});
+test("rejects gradients with fewer than two stops",()=>{
+ assert.throws(()=>parse('scene "Bad" { object "Orb" { gradient { stop 0 "#fff" } } }'),/at least two stops/);
+});
