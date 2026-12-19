@@ -1,71 +1,47 @@
-# MotionScript syntax — draft 0.3
+# MotionScript syntax — draft 0.4
 
-MotionScript is an experimental, readable scene language. The current browser preview is a lightweight 2D Canvas renderer.
+MotionScript is an experimental, readable scene language. Version 0.4 adds linear gradients and editable vector paths to the 2D Canvas preview.
 
-## Scene and render settings
+## Gradient fills
+
+Add a gradient block to an object. Stops use offsets from 0 to 1 and a color:
 
 ```motion
-scene "My Scene" {
-  background "#10152b"
-  object "Orb" {
-    shape circle
-    color "#36d9ff"
-    position 50, 50
-    radius 9
-  }
-  render {
-    resolution 1280, 720
-    fps 60
-    duration 8s
+object "Glow" {
+  shape circle
+  position 50, 50
+  radius 20
+  gradient {
+    angle 35
+    stop 0 "#22d3ee"
+    stop 1 "#7c3aed"
   }
 }
 ```
 
-Positions are percentages of the canvas. Radius is a percentage of its shorter dimension. Render resolution, FPS and duration are scene metadata; the preview uses its built-in 1280×720 canvas.
+## Vector paths
 
-## Shapes and visual properties
-
-Supported shapes: `circle`, `square`, `rect`, `triangle`, and `text`.
+Path coordinates are percentage-like canvas coordinates relative to the object's translated origin; the preview scales them against the shorter canvas dimension. Commands are `moveTo`, `lineTo`, `curveTo` (three coordinate pairs), and `close`.
 
 ```motion
-object "Caption" {
-  shape text
-  text "Hello Motion"
-  color "#f8fafc"
-  position 50, 15
-  fontSize 42
-  opacity 0.9
-  stroke "#22d3ee"
-  strokeWidth 1
-  layer 2
+object "Wave" {
+  shape path
+  position 50, 50
+  stroke "#fbbf24"
+  strokeWidth 5
+  path {
+    moveTo -20, 12
+    curveTo -10, -22, 10, 22, 20, -12
+  }
 }
 ```
 
-Text objects require a quoted `text` value. `fontSize` is in canvas pixels. `opacity` ranges from 0 to 1. `stroke` and `strokeWidth` add an outline. Objects are drawn in ascending `layer` order; the default layer is 0.
+Paths currently render as strokes. Gradient fills are supported on the standard filled shapes. Paths and gradients can be combined with position, rotation, scale, opacity, layers and keyframes.
 
-## Keyframes
+## Existing features
 
-```motion
-keyframes {
-  0s { position 18, 50 rotate 0 scale 1 opacity 0.2 }
-  2s { position 50, 28 rotate 180 scale 1.5 opacity 1 }
-  4s { position 82, 50 rotate 360 scale 1 }
-}
-```
+Shapes: `circle`, `square`, `rect`, `triangle`, `text`, and `path`. Objects draw in ascending `layer` order. Keyframes animate `position`, `rotate`, `scale`, `radius`, and `opacity`.
 
-Supported animated properties: `position`, `rotate`, `scale`, `radius`, and `opacity`. Values interpolate between adjacent frames using smoothstep easing by default.
+## Limitations
 
-The legacy `animate` block remains supported:
-
-```motion
-animate {
-  rotate 0, 360
-  duration 4s
-  easing smooth
-  loop true
-}
-```
-
-## Current limitations
-
-The prototype has no path editor, gradient fills, audio, 3D renderer, video export, or draggable visual keyframe editor. The 2D renderer is a preview, not a production export engine.
+The browser preview is a lightweight 2D Canvas renderer. It does not yet provide node editing, SVG import, 3D rendering, audio, or video export. Render resolution and FPS remain scene metadata rather than export controls.
