@@ -1,4 +1,4 @@
-/* MotionScript 0.4 — gradients and editable vector paths. */
+/* MotionScript 0.5 — gradients, paths and scene validation. */
 (function(global){
 "use strict";
 function tokenize(source){
@@ -53,5 +53,8 @@ function parse(source){
   else throw new Error("Unknown scene property: "+k);
  }need("}");if(i!==t.length)throw new Error("Unexpected content after scene");scene.objects.sort((a,b)=>a.layer-b.layer);return scene;
 }
-global.MotionScript={parse,version:"0.4.0"};
+if(!(scene.render.duration>0))throw new Error("Render duration must be greater than zero");
+ if(!(scene.render.fps>0))throw new Error("Render FPS must be greater than zero");
+ if(scene.render.resolution.some(v=>v<=0))throw new Error("Render resolution must be greater than zero");
+ global.MotionScript={parse,version:"0.5.0"};
 })(window);
