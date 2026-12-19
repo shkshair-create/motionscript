@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090d18">
+  <meta name="description" content="MotionScript — a free, open-source language and studio for motion graphics.">
+  <title>MotionScript Studio — Prototype 0.1</title>
+  <link rel="stylesheet" href="src/studio.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./"><span class="brand-mark">M</span><span>MotionScript<small>STUDIO · PROTOTYPE 0.1</small></span></a>
+    <div class="top-actions"><span class="status"><i></i> LOCAL PREVIEW</span><a href="https://github.com/shkshair-create/motionscript" target="_blank" rel="noreferrer">GitHub ↗</a></div>
+  </header>
+  <main>
+    <section class="intro">
+      <div><p class="eyebrow">CODE YOUR MOTION</p><h1>Ideas in motion.</h1><p class="sub">A tiny first step toward a creative language for 2D and 3D animation.</p></div>
+      <div class="version">v0.1 <span>FOUNDATION</span></div>
+    </section>
+    <section class="workspace">
+      <div class="panel editor-panel">
+        <div class="panel-head"><div><span class="dot purple"></span> scene.motion</div><div class="panel-tools"><button id="reset" class="quiet">Reset</button><button id="run" class="run">▶ Run scene</button></div></div>
+        <div class="editor-wrap"><div class="line-numbers" id="lineNumbers">1</div><textarea id="code" spellcheck="false" aria-label="MotionScript editor"></textarea></div>
+        <div class="editor-foot"><span id="message">Ready. Edit the scene and run it.</span><span>MotionScript language · draft</span></div>
+      </div>
+      <div class="panel preview-panel">
+        <div class="panel-head"><div><span class="dot cyan"></span> Live preview</div><div class="panel-tools"><button id="pause" class="quiet">Ⅱ Pause</button></div></div>
+        <div class="canvas-wrap"><canvas id="stage" width="1280" height="720" aria-label="MotionScript animation preview"></canvas><div class="canvas-label">CANVAS · 16:9</div></div>
+        <div class="preview-foot"><span>2D Canvas renderer</span><span id="clock">00:00</span></div>
+      </div>
+    </section>
+    <section class="below">
+      <div class="info-card"><span class="card-icon">⌘</span><h2>Readable by design</h2><p>Describe a scene with objects, colors, positions, and animation blocks.</p></div>
+      <div class="info-card"><span class="card-icon">◉</span><h2>Live canvas preview</h2><p>Run the scene locally in your browser. No account or paid service required.</p></div>
+      <div class="info-card"><span class="card-icon">◇</span><h2>Built to expand</h2><p>Next: paths, text, timeline controls, and a renderer-independent scene model.</p></div>
+    </section>
+    <footer>MotionScript is an early open-source experiment. <a href="docs/syntax.md">Syntax notes</a> · <a href="LICENSE">MIT License</a></footer>
+  </main>
+  <script src="src/motionscript.js"></script>
+  <script src="src/studio.js"></script>
+</body>
+</html>
