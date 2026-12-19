@@ -1,0 +1,20 @@
+scene "Orbit Study" {
+  background "#10152b"
+  object "Orb" {
+    shape circle
+    color "#36d9ff"
+    position 50, 50
+    radius 12
+    animate {
+      rotate 0, 360
+      duration 4s
+      easing smooth
+      loop true
+    }
+  }
+  render {
+    resolution 1280, 720
+    fps 60
+    duration 8s
+  }
+}
