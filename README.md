@@ -1,3 +1,3 @@
 # motionscript
 
-A home for motion scripts. Empty for now, content to be added.
+An open-source programming language for 2D and 3D motion graphics
