@@ -1,6 +1,6 @@
 (() => {
  const editor=document.getElementById("code"),canvas=document.getElementById("stage"),ctx=canvas.getContext("2d"),lines=document.getElementById("lineNumbers"),message=document.getElementById("message"),clock=document.getElementById("clock"),scrub=document.getElementById("scrub");
- const sample=`scene "MotionScript 0.4 Showcase" {
+ const sample=`scene "MotionScript 0.5 Showcase" {
  background "#10152b"
  object "Gradient Orb" {
   shape circle
@@ -41,7 +41,7 @@
  function draw(time){if(!scene)return;const w=canvas.width,h=canvas.height;ctx.clearRect(0,0,w,h);ctx.fillStyle=scene.background;ctx.fillRect(0,0,w,h);ctx.strokeStyle="#ffffff0a";ctx.lineWidth=1;for(let x=0;x<w;x+=64){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke();}for(let y=0;y<h;y+=64){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();}
  scene.objects.forEach(o=>{const d=o.keyframes[o.keyframes.length-1].time||scene.render.duration,t=o.loop===false?clamp(time,0,d):((time%d)+d)%d,s=sampleObject(o,t),x=s.position[0]/100*w,y=s.position[1]/100*h,r=s.radius/100*Math.min(w,h)*s.scale;ctx.save();ctx.globalAlpha=clamp(s.opacity,0,1);ctx.translate(x,y);ctx.rotate(s.rotation*Math.PI/180);ctx.fillStyle=paint(o,r);ctx.strokeStyle=o.stroke||"#ffffff";ctx.lineWidth=o.strokeWidth||1;ctx.shadowColor=o.color;ctx.shadowBlur=18;
  if(o.shape==="text"){ctx.font="700 "+(o.fontSize||32)+"px system-ui";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(o.text,0,0);if(o.stroke)ctx.strokeText(o.text,0,0);}
- else if(o.shape==="path"){ctx.beginPath();o.path.forEach(c=>{if(c.cmd==="moveTo")ctx.moveTo(c.points[0]/100*w,c.points[1]/100*h);else if(c.cmd==="lineTo")ctx.lineTo(c.points[0]/100*w,c.points[1]/100*h);else if(c.cmd==="curveTo")ctx.bezierCurveTo(...c.points.map((v)=>v/100*Math.min(w,h)));else if(c.cmd==="close")ctx.closePath();});ctx.stroke();}
+ else if(o.shape==="path"){ctx.beginPath();o.path.forEach(c=>{if(c.cmd==="moveTo")ctx.moveTo(c.points[0]/100*Math.min(w,h),c.points[1]/100*Math.min(w,h));else if(c.cmd==="lineTo")ctx.lineTo(c.points[0]/100*Math.min(w,h),c.points[1]/100*Math.min(w,h));else if(c.cmd==="curveTo")ctx.bezierCurveTo(...c.points.map((v)=>v/100*Math.min(w,h)));else if(c.cmd==="close")ctx.closePath();});ctx.stroke();}
  else if(o.shape==="square"||o.shape==="rect"){ctx.fillRect(-r,-r,r*2,r*2);if(o.stroke)ctx.strokeRect(-r,-r,r*2,r*2);}
  else if(o.shape==="triangle"){ctx.beginPath();ctx.moveTo(0,-r);ctx.lineTo(r,r);ctx.lineTo(-r,r);ctx.closePath();ctx.fill();if(o.stroke)ctx.stroke();}
  else{ctx.beginPath();ctx.arc(0,0,r,0,Math.PI*2);ctx.fill();if(o.stroke)ctx.stroke();}
@@ -49,6 +49,7 @@
  scrub.value=String(Math.round(time*100));clock.textContent=time.toFixed(2)+"s / "+scene.render.duration+"s";}
  function tick(now){if(!scene||paused)return;const t=(now-start)/1000;draw(t);raf=requestAnimationFrame(tick);}
  function run(){try{scene=MotionScript.parse(editor.value);scrub.max=String(scene.render.duration*100);elapsed=0;paused=false;start=performance.now();document.getElementById("pause").textContent="Ⅱ Pause";message.style.color="";message.textContent="✓ Parsed · "+scene.objects.length+" objects · "+scene.objects.reduce((n,o)=>n+o.keyframes.length,0)+" keyframes";cancelAnimationFrame(raf);draw(0);raf=requestAnimationFrame(tick);}catch(e){message.style.color="#fca5a5";message.textContent="⚠ "+e.message;}}
+ document.getElementById("export").addEventListener("click",()=>{if(!scene){message.textContent="Run a valid scene before exporting.";return;}try{const url=canvas.toDataURL("image/png");const a=document.createElement("a");a.href=url;a.download="motionscript-frame.png";a.click();message.style.color="";message.textContent="✓ PNG frame exported";}catch(err){message.style.color="#fca5a5";message.textContent="Export failed: "+err.message;}});
  editor.addEventListener("input",()=>{syncLines();message.style.color="";});editor.addEventListener("scroll",()=>{lines.scrollTop=editor.scrollTop;});document.getElementById("run").addEventListener("click",run);document.getElementById("reset").addEventListener("click",()=>{editor.value=sample;syncLines();run();});
  document.getElementById("pause").addEventListener("click",e=>{if(!scene)return;if(paused){start=performance.now()-elapsed*1000;paused=false;e.currentTarget.textContent="Ⅱ Pause";raf=requestAnimationFrame(tick);}else{elapsed=(performance.now()-start)/1000;paused=true;cancelAnimationFrame(raf);e.currentTarget.textContent="▶ Play";draw(elapsed);}});
  scrub.addEventListener("input",()=>{if(!scene)return;paused=true;cancelAnimationFrame(raf);elapsed=Number(scrub.value)/100;draw(elapsed);document.getElementById("pause").textContent="▶ Play";});syncLines();run();
