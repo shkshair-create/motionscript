@@ -5,18 +5,18 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#090d18">
   <meta name="description" content="MotionScript — a free, open-source language and studio for motion graphics.">
-  <title>MotionScript Studio — 0.4</title>
+  <title>MotionScript Studio — 0.5</title>
   <link rel="stylesheet" href="src/studio.css">
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="./"><span class="brand-mark">M</span><span>MotionScript<small>STUDIO · VERSION 0.4</small></span></a>
+    <a class="brand" href="./"><span class="brand-mark">M</span><span>MotionScript<small>STUDIO · VERSION 0.5</small></span></a>
     <div class="top-actions"><span class="status"><i></i> LOCAL PREVIEW</span><a href="https://github.com/shkshair-create/motionscript" target="_blank" rel="noreferrer">GitHub ↗</a></div>
   </header>
   <main>
     <section class="intro">
       <div><p class="eyebrow">CODE YOUR MOTION</p><h1>Ideas in motion.</h1><p class="sub">A tiny first step toward a creative language for 2D and 3D animation.</p></div>
-      <div class="version">v0.4 <span>2D GRAPHICS</span></div>
+      <div class="version">v0.5 <span>2D GRAPHICS</span></div>
     </section>
     <section class="workspace">
       <div class="panel editor-panel">
@@ -25,9 +25,9 @@
         <div class="editor-foot"><span id="message">Ready. Edit the scene and run it.</span><span>MotionScript language · draft</span></div>
       </div>
       <div class="panel preview-panel">
-        <div class="panel-head"><div><span class="dot cyan"></span> Live preview</div><div class="panel-tools"><button id="pause" class="quiet">Ⅱ Pause</button></div></div>
+        <div class="panel-head"><div><span class="dot cyan"></span> Live preview</div><div class="panel-tools"><button id="export" class="quiet">↓ Export PNG</button><button id="pause" class="quiet">Ⅱ Pause</button></div></div>
         <div class="canvas-wrap"><canvas id="stage" width="1280" height="720" aria-label="MotionScript animation preview"></canvas><div class="canvas-label">CANVAS · 16:9</div></div>
-        <div class="timeline"><div class="timeline-label"><span>⏱ TIMELINE</span><span id="clock">0.00s / 8s</span></div><input id="scrub" type="range" min="0" max="800" value="0" step="1" aria-label="Scrub animation timeline"><div class="timeline-scale"><span>0s</span><span>2s</span><span>4s</span><span>6s</span><span>8s</span></div></div><div class="preview-foot"><span>2D Canvas renderer · shapes + typography</span><span>60 FPS target</span></div>
+        <div class="timeline"><div class="timeline-label"><span>⏱ TIMELINE</span><span id="clock">0.00s / 8s</span></div><input id="scrub" type="range" min="0" max="800" value="0" step="1" aria-label="Scrub animation timeline"><div class="timeline-scale"><span>0s</span><span>2s</span><span>4s</span><span>6s</span><span>8s</span></div></div><div class="preview-foot"><span>2D Canvas renderer · shapes + paths + typography</span><span>60 FPS target</span></div>
       </div>
     </section>
     <section class="below">
