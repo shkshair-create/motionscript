@@ -40,3 +40,7 @@ test("parses editable vector path commands",()=>{
 test("rejects gradients with fewer than two stops",()=>{
  assert.throws(()=>parse('scene "Bad" { object "Orb" { gradient { stop 0 "#fff" } } }'),/at least two stops/);
 });
+
+test("reports version 0.5",()=>assert.equal(sandbox.window.MotionScript.version,"0.5.0"));
+test("rejects zero render duration",()=>assert.throws(()=>parse('scene "Bad" { render { duration 0s } }'),/duration must be greater than zero/));
+test("rejects zero render dimensions",()=>assert.throws(()=>parse('scene "Bad" { render { resolution 0, 720 } }'),/resolution must be greater than zero/));
