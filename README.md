@@ -35,11 +35,11 @@ scene "Orbit Study" {
 
 ## Current status
 
-**Prototype 0.1:** a small 2D scene parser and animated canvas preview. This is an early foundation, not a complete production renderer. 3D rendering, keyframe editing, video export, and desktop packaging are future milestones.
+**Prototype 0.2:** a 2D scene parser, multi-object canvas preview, keyframe interpolation, and a scrub-able timeline. This is still an early foundation, not a complete production renderer. 3D rendering, a visual keyframe editor, video export, and desktop packaging remain future milestones.
 
 ## Roadmap
 
-- [x] Initial browser prototype and example scene
+- [x] Initial browser prototype and example scene\n- [x] Multi-object keyframe animation and timeline scrubbing
 - [ ] Lexer, parser, and diagnostics as a reusable language core
 - [ ] 2D paths, text, gradients, layers, and effects
 - [ ] Timeline, keyframes, easing, and reusable animation clips
