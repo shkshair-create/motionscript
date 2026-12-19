@@ -1,8 +1,8 @@
-# MotionScript syntax — draft 0.2
+# MotionScript syntax — draft 0.3
 
-The browser prototype supports the small language subset described here. Syntax is experimental and may evolve.
+MotionScript is an experimental, readable scene language. The current browser preview is a lightweight 2D Canvas renderer.
 
-## Scene and objects
+## Scene and render settings
 
 ```motion
 scene "My Scene" {
@@ -21,25 +21,41 @@ scene "My Scene" {
 }
 ```
 
-Supported shapes: `circle`, `square`, and `rect`. Positions are percentages of canvas width and height. Radius is a percentage of the shorter canvas dimension.
+Positions are percentages of the canvas. Radius is a percentage of its shorter dimension. Render resolution, FPS and duration are scene metadata; the preview uses its built-in 1280×720 canvas.
+
+## Shapes and visual properties
+
+Supported shapes: `circle`, `square`, `rect`, `triangle`, and `text`.
+
+```motion
+object "Caption" {
+  shape text
+  text "Hello Motion"
+  color "#f8fafc"
+  position 50, 15
+  fontSize 42
+  opacity 0.9
+  stroke "#22d3ee"
+  strokeWidth 1
+  layer 2
+}
+```
+
+Text objects require a quoted `text` value. `fontSize` is in canvas pixels. `opacity` ranges from 0 to 1. `stroke` and `strokeWidth` add an outline. Objects are drawn in ascending `layer` order; the default layer is 0.
 
 ## Keyframes
 
-Use a `keyframes` block. Each frame begins with a time in seconds followed by properties in braces:
-
 ```motion
 keyframes {
-  0s { position 18, 50 rotate 0 scale 1 }
-  2s { position 50, 28 rotate 180 scale 1.5 }
+  0s { position 18, 50 rotate 0 scale 1 opacity 0.2 }
+  2s { position 50, 28 rotate 180 scale 1.5 opacity 1 }
   4s { position 82, 50 rotate 360 scale 1 }
 }
 ```
 
-Supported keyframe properties: `position x, y`, `rotate degrees`, `scale number`, and `radius number`. Values are interpolated between adjacent frames. The prototype uses smoothstep easing by default.
+Supported animated properties: `position`, `rotate`, `scale`, `radius`, and `opacity`. Values interpolate between adjacent frames using smoothstep easing by default.
 
-## Simple animation block
-
-The earlier `animate` block remains supported:
+The legacy `animate` block remains supported:
 
 ```motion
 animate {
@@ -50,8 +66,6 @@ animate {
 }
 ```
 
-Supported easing values are `smooth` and `linear`. The simple animation block is converted internally into two keyframes.
+## Current limitations
 
-## Timeline and current limitations
-
-The Studio timeline slider scrubs through the scene duration. The current 2D Canvas preview supports basic geometric shapes and transform keyframes. Render resolution and FPS are descriptive settings; the preview canvas remains 1280×720. There is no visual keyframe drag editor, 3D renderer, text/path system, audio, or video export yet.
+The prototype has no path editor, gradient fills, audio, 3D renderer, video export, or draggable visual keyframe editor. The 2D renderer is a preview, not a production export engine.
