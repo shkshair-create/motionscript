@@ -2,7 +2,7 @@
 
 MotionScript is a free, open-source experiment for describing and previewing motion graphics with a readable scene language.
 
-## Current version: 0.3
+## Current version: 0.4
 
 The browser studio currently includes:
 - A small `.motion` scene parser and editable code area
