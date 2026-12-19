@@ -1,30 +1,45 @@
-# MotionScript syntax — draft 0.1
+# MotionScript syntax — draft 0.2
 
-This document describes the deliberately small subset supported by the browser prototype. The language is expected to evolve; syntax is not yet frozen.
+The browser prototype supports the small language subset described here. Syntax is experimental and may evolve.
 
-## Scene
-
-Every file starts with a named scene:
+## Scene and objects
 
 ```motion
 scene "My Scene" {
   background "#10152b"
-  // objects and render settings go here
+  object "Orb" {
+    shape circle
+    color "#36d9ff"
+    position 50, 50
+    radius 9
+  }
+  render {
+    resolution 1280, 720
+    fps 60
+    duration 8s
+  }
 }
 ```
 
-## Objects
+Supported shapes: `circle`, `square`, and `rect`. Positions are percentages of canvas width and height. Radius is a percentage of the shorter canvas dimension.
 
-Supported properties in prototype 0.1:
+## Keyframes
 
-- `shape circle`, `shape square`, or `shape rect`
-- `color "#RRGGBB"`
-- `position x, y` where coordinates are percentages of the canvas
-- `radius number` as a percentage of the shorter canvas dimension
+Use a `keyframes` block. Each frame begins with a time in seconds followed by properties in braces:
 
-## Animation
+```motion
+keyframes {
+  0s { position 18, 50 rotate 0 scale 1 }
+  2s { position 50, 28 rotate 180 scale 1.5 }
+  4s { position 82, 50 rotate 360 scale 1 }
+}
+```
 
-An object may contain an `animate` block:
+Supported keyframe properties: `position x, y`, `rotate degrees`, `scale number`, and `radius number`. Values are interpolated between adjacent frames. The prototype uses smoothstep easing by default.
+
+## Simple animation block
+
+The earlier `animate` block remains supported:
 
 ```motion
 animate {
@@ -35,12 +50,8 @@ animate {
 }
 ```
 
-The current preview animates rotation. Supported easing values: `smooth` and `linear`. The duration accepts a number of seconds (for example, `4s`).
+Supported easing values are `smooth` and `linear`. The simple animation block is converted internally into two keyframes.
 
-## Render settings
+## Timeline and current limitations
 
-`render` supports `resolution width, height`, `fps number`, and `duration seconds`. The canvas preview currently uses a fixed 1280×720 drawing surface; render settings are descriptive metadata at this stage.
-
-## Current limitations
-
-The parser is a prototype and does not yet support nested groups, variables, paths, text objects, 3D geometry, materials, cameras, lighting, or exporting frames/video. Invalid or unsupported properties produce an error message in the preview status line.
+The Studio timeline slider scrubs through the scene duration. The current 2D Canvas preview supports basic geometric shapes and transform keyframes. Render resolution and FPS are descriptive settings; the preview canvas remains 1280×720. There is no visual keyframe drag editor, 3D renderer, text/path system, audio, or video export yet.
