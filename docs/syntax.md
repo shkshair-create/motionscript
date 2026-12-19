@@ -1,6 +1,6 @@
-# MotionScript syntax — draft 0.4
+# MotionScript syntax — draft 0.5
 
-MotionScript is an experimental, readable scene language. Version 0.4 adds linear gradients and editable vector paths to the 2D Canvas preview.
+MotionScript is an experimental, readable scene language. Version 0.5 adds PNG frame export, consistent vector path scaling, and basic render-setting validation.
 
 ## Gradient fills
 
@@ -21,7 +21,7 @@ object "Glow" {
 
 ## Vector paths
 
-Path coordinates are percentage-like canvas coordinates relative to the object's translated origin; the preview scales them against the shorter canvas dimension. Commands are `moveTo`, `lineTo`, `curveTo` (three coordinate pairs), and `close`.
+Path coordinates are percentage-like canvas coordinates relative to the object's translated origin; the preview scales both axes consistently against the shorter canvas dimension. Commands are `moveTo`, `lineTo`, `curveTo` (three coordinate pairs), and `close`.
 
 ```motion
 object "Wave" {
@@ -36,7 +36,7 @@ object "Wave" {
 }
 ```
 
-Paths currently render as strokes. Gradient fills are supported on the standard filled shapes. Paths and gradients can be combined with position, rotation, scale, opacity, layers and keyframes.
+Paths currently render as strokes. Use the **Export PNG** control to save the currently displayed frame. Gradient fills are supported on the standard filled shapes. Paths and gradients can be combined with position, rotation, scale, opacity, layers and keyframes.
 
 ## Existing features
 
@@ -44,4 +44,4 @@ Shapes: `circle`, `square`, `rect`, `triangle`, `text`, and `path`. Objects draw
 
 ## Limitations
 
-The browser preview is a lightweight 2D Canvas renderer. It does not yet provide node editing, SVG import, 3D rendering, audio, or video export. Render resolution and FPS remain scene metadata rather than export controls.
+The browser preview is a lightweight 2D Canvas renderer. It does not yet provide node editing, SVG import, 3D rendering, audio, or video export. PNG export saves the current preview frame at the canvas pixel dimensions (1280 × 720). Render resolution and FPS remain scene metadata rather than configurable export controls; video export is not included yet.
